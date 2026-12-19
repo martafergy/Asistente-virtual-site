@@ -1,0 +1,110 @@
+/* ==================================================================
+   DESIGN TOKENS
+   Every colour, font and size on the site comes from here.
+   Change a value once and the whole site follows.
+
+   1. Base palette  — the raw colours.
+   2. Role tokens   — what components actually use. To restyle,
+                      point a role at a different base colour.
+   3. Type, spacing and shape.
+   ================================================================== */
+
+:root {
+  /* ---------- 1. Base palette ---------- */
+  --cream-50: #FBF6EE;
+  --cream-100: #F7EFE6;
+  --cream-200: #F4EADF;
+  --paper-0: #FFFDF9;
+  --line-100: #EBDCD3;
+  --line-200: #E6D3CA;
+  --line-300: #D9C7BD;
+  --grid-100: #F0E2DA;
+  --pink-200: #F6C6D0;
+  --pink-100: #F3DCE1;
+  --lilac-200: #CFCBF5;
+  --butter-200: #FBE3A1;
+  --stone-200: #E7DDD3;
+  --red-500: #C62F35;
+  --burgundy-700: #7A1F2B;
+  --ink-700: #3B2A2E;
+  --ink-900: #2A1F21;
+  --muted-500: #6E5459;
+  --charcoal-900: #211D1E;
+  --bone-50: #F5EEE6;
+  --mauve-200: #CDBFC2;
+
+  /* Folder colours: back tab / front */
+  --folder-lilac: #C79AD6;   --folder-lilac-front: #E2B8EE;
+  --folder-yellow: #F2C14E;  --folder-yellow-front: #FFD978;
+  --folder-green: #7FCB63;   --folder-green-front: #A8E38F;
+  --folder-pink: #EE9AB5;    --folder-pink-front: #F8BFD1;
+  --folder-orange: #F2A65A;  --folder-orange-front: #F9C78E;
+  --folder-blue: #8DBDF0;    --folder-blue-front: #B9D8FA;
+
+  /* ---------- 2. Role tokens ---------- */
+  --color-bg: var(--cream-50);
+  --color-bg-alt: var(--cream-200);
+  --color-bg-weekend: var(--cream-100);
+  --color-surface: var(--paper-0);
+  --color-text: var(--ink-700);
+  --color-text-strong: var(--ink-900);
+  --color-muted: var(--muted-500);
+  --color-accent: var(--burgundy-700);
+  --color-on-accent: var(--cream-50);
+  --color-highlight: var(--pink-200);
+  --color-annotate: var(--red-500);
+  --color-dark: var(--charcoal-900);
+  --color-on-dark: var(--bone-50);
+  --color-on-dark-muted: var(--mauve-200);
+  --color-line: var(--line-200);
+  --color-line-soft: var(--line-100);
+  --color-line-strong: var(--line-300);
+  --color-grid: var(--grid-100);
+  --color-lilac: var(--lilac-200);
+  --color-butter: var(--butter-200);
+  --color-photo-slot: var(--pink-100);
+  --color-photo-slot-alt: var(--stone-200);
+
+  /* ---------- 3. Typography ---------- */
+  /* To use an Adobe font, add its link in src/data/site.ts and
+     put its CSS name first here, e.g.
+     --font-display: 'your-adobe-font', 'Instrument Serif', serif; */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-label: 'DM Mono', ui-monospace, monospace;
+  --font-note: 'Caveat', 'Comic Sans MS', cursive;
+
+  --text-hero: clamp(52px, 6.6vw, 92px);
+  --text-h2: clamp(42px, 5vw, 66px);
+  --text-h3: 32px;
+  --text-lead: 19px;
+  --text-body: 17px;
+  --text-small: 15px;
+  --text-xs: 14px;
+  --text-label: 13px;
+  --text-note: 28px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 112px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --container: 1200px;
+  --section-y: var(--space-10);
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --shadow-paper: 0 1px 2px rgba(59, 42, 46, 0.08), 0 20px 44px rgba(74, 16, 25, 0.18);
+  --shadow-card: 0 24px 60px rgba(74, 16, 25, 0.12);
+  --shadow-sticky: 0 12px 28px rgba(74, 16, 25, 0.14);
+}

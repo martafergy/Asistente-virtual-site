@@ -1,0 +1,139 @@
+---
+// A photo in a polaroid frame, with an optional binder clip or tape.
+// With no `src`, it shows a placeholder box with `label`.
+interface Props {
+  src?: string;
+  alt?: string;
+  label: string;
+  caption: string;
+  ratio?: string;
+  width?: number;
+  rotate?: number;
+  clip?: boolean;
+  tape?: boolean;
+  tone?: 'pink' | 'stone';
+  heavyShadow?: boolean;
+}
+
+const {
+  src,
+  alt = '',
+  label,
+  caption,
+  ratio = '4 / 5',
+  width = 300,
+  rotate = 0,
+  clip = false,
+  tape = false,
+  tone = 'pink',
+  heavyShadow = false,
+} = Astro.props;
+---
+
+<figure
+  class:list={['polaroid', { 'polaroid--heavy': heavyShadow }]}
+  style={`--rot: ${rotate}deg; --w: ${width}px; --ratio: ${ratio};`}
+>
+  {
+    tape && (
+      <>
+        <span class="tape tape--left" aria-hidden="true" />
+        <span class="tape tape--right" aria-hidden="true" />
+      </>
+    )
+  }
+  {
+    clip && (
+      <svg class="clip" width="100" height="92" viewBox="0 0 100 92" aria-hidden="true">
+        <path d="M14 28Q14 8 34 8L66 8Q86 8 86 28L90 76Q90 86 80 86L20 86Q10 86 10 76Z" fill="var(--color-accent)" />
+        <circle cx="50" cy="27" r="8" fill="var(--color-bg)" />
+        <path d="M18 46H82" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="3" />
+      </svg>
+    )
+  }
+  {
+    src ? (
+      <img class="polaroid__photo" src={src} alt={alt} loading="lazy" />
+    ) : (
+      <div class:list={['polaroid__photo', 'polaroid__slot', `polaroid__slot--${tone}`]}>{label}</div>
+    )
+  }
+  <figcaption class="polaroid__caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .polaroid {
+    position: relative;
+    width: var(--w);
+    max-width: 100%;
+    padding: 16px 16px 66px;
+    background: var(--color-surface);
+    transform: rotate(var(--rot));
+    box-shadow: var(--shadow-paper);
+  }
+
+  .polaroid--heavy {
+    background: var(--color-bg);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  }
+
+  .polaroid__photo {
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+  }
+
+  .polaroid__slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-label);
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  .polaroid__slot--pink {
+    background: var(--color-photo-slot);
+  }
+
+  .polaroid__slot--stone {
+    background: var(--color-photo-slot-alt);
+  }
+
+  .polaroid__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    text-align: center;
+    font-family: var(--font-note);
+    font-size: var(--text-note);
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .clip {
+    position: absolute;
+    top: -52px;
+    left: 50%;
+    margin-left: -50px;
+  }
+
+  .tape {
+    position: absolute;
+    top: -14px;
+    width: 92px;
+    height: 28px;
+    background: rgba(246, 198, 208, 0.82);
+  }
+
+  .tape--left {
+    left: 18px;
+    transform: rotate(-10deg);
+  }
+
+  .tape--right {
+    right: 18px;
+    transform: rotate(9deg);
+  }
+</style>

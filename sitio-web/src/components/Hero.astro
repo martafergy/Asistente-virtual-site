@@ -1,0 +1,247 @@
+---
+import Polaroid from './Polaroid.astro';
+import Ticket from './Ticket.astro';
+import { site } from '../data/site';
+
+const today = ['correo al día', 'facturas listas', 'citas agendadas', 'tú: libre'];
+---
+
+<section id="top" class="hero">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="label">(Asistente virtual · IA y automatización · En remoto)</p>
+      <h1 class="hero__title">Tus tareas, <em>resueltas.</em></h1>
+      <p class="hero__lead">
+        Ayudo a emprendedores digitales y startups que no llegan a todo en su día a día. Me encargo de la gestión,
+        del correo y de los cabos sueltos, y uso IA y automatizaciones para que no vuelvan a acumularse.
+      </p>
+      <div class="hero__ctas">
+        <a href="#contact" class="btn btn--solid">Reserva una llamada inicial</a>
+        <a href="#week" class="btn btn--outline">Mira en qué te ayudo ↓</a>
+      </div>
+      <p class="hero__aside">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="9" width="18" height="12" rx="1.5"></rect>
+          <path d="M3 9l1.5-5h16L21 9M8 4l-2 5M13 4l-2 5M18 4l-2 5"></path>
+        </svg>
+        Organizado por alguien que fue script de cine.
+      </p>
+    </div>
+
+    <div class="hero__collage">
+      <div class="hero__photo">
+        <Polaroid
+          src={site.photo}
+          alt={`Foto de ${site.name}`}
+          label="Tu foto"
+          caption={`¡hola, soy ${site.name}!`}
+          rotate={-3}
+          clip
+        />
+      </div>
+
+      <div class="hero__note hide-sm" aria-hidden="true">
+        <p class="note">¡por fin, la bandeja vacía!</p>
+        <svg width="46" height="54" viewBox="0 0 46 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 3C40 18 38 36 20 50"></path>
+          <path d="M19 37L20 50L32 47"></path>
+        </svg>
+      </div>
+
+      <div class="sticky hide-sm" aria-hidden="true">
+        <p class="sticky__label">Hoy</p>
+        {
+          today.map((item) => (
+            <p class="sticky__item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path d="M7.5 12.5l3 3 6-6.5" />
+              </svg>
+              {item}
+            </p>
+          ))
+        }
+      </div>
+
+      <div class="hero__ticket">
+        <Ticket eyebrow="Entrada" rotate={-7}>
+          <p class="hero__ticket-text">Aceptando nuevos clientes</p>
+        </Ticket>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+
+  .hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 56px;
+    padding-top: 88px;
+    padding-bottom: 104px;
+  }
+
+  .hero__copy {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-hero);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: var(--color-accent);
+  }
+
+  .hero__lead {
+    max-width: 530px;
+    font-size: var(--text-lead);
+    line-height: 1.6;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  .hero__aside {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    color: var(--color-muted);
+  }
+
+  .hero__aside svg {
+    flex: none;
+  }
+
+  /* ---- Collage ---- */
+  .hero__collage {
+    flex: 1 1 420px;
+    min-width: 0;
+    position: relative;
+    height: 620px;
+  }
+
+  .hero__photo {
+    position: absolute;
+    top: 48px;
+    left: max(0px, calc(50% - 200px));
+  }
+
+  .hero__note {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    width: 172px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: var(--color-annotate);
+    transform: rotate(5deg);
+  }
+
+  .hero__note .note {
+    font-size: 29px;
+    text-align: right;
+  }
+
+  .hero__note svg {
+    margin-right: 34px;
+  }
+
+  .sticky {
+    position: absolute;
+    top: 196px;
+    right: 0;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px 18px;
+    background: var(--color-butter);
+    box-shadow: var(--shadow-sticky);
+    transform: rotate(4deg);
+  }
+
+  .sticky__label {
+    margin-bottom: 2px;
+    font-family: var(--font-label);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .sticky__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-note);
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--color-text-strong);
+  }
+
+  .sticky__item svg {
+    flex: none;
+    color: var(--color-accent);
+  }
+
+  .hero__ticket {
+    position: absolute;
+    top: 480px;
+    left: 0;
+    width: 210px;
+  }
+
+  .hero__ticket-text {
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.05;
+  }
+
+  @media (max-width: 640px) {
+    .hero__inner {
+      gap: 32px;
+      padding-top: 56px;
+      padding-bottom: 72px;
+    }
+
+    .hero__collage {
+      height: 600px;
+    }
+
+    .hero__photo {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero__ticket {
+      top: 482px;
+      left: 0;
+    }
+  }
+</style>

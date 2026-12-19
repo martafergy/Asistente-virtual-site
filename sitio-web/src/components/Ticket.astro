@@ -1,0 +1,99 @@
+---
+// A paper ticket with a dashed inner border and two notches.
+// Put any content inside it: <Ticket eyebrow="Entrada">…</Ticket>
+interface Props {
+  eyebrow?: string;
+  rotate?: number;
+  /** Ticket colour (any CSS colour or token) */
+  bg?: string;
+  /** Colour behind the ticket, used for the notches */
+  notch?: string;
+  size?: 'small' | 'large';
+}
+
+const {
+  eyebrow,
+  rotate = 0,
+  bg = 'var(--color-highlight)',
+  notch = 'var(--color-bg)',
+  size = 'small',
+} = Astro.props;
+---
+
+<div class:list={['ticket', `ticket--${size}`]} style={`--rot: ${rotate}deg; --ticket-bg: ${bg}; --notch: ${notch};`}>
+  <div class="ticket__inner">
+    {eyebrow && <p class="ticket__eyebrow">{eyebrow}</p>}
+    <slot />
+  </div>
+  <span class="ticket__notch ticket__notch--left" aria-hidden="true"></span>
+  <span class="ticket__notch ticket__notch--right" aria-hidden="true"></span>
+</div>
+
+<style>
+  .ticket {
+    position: relative;
+    background: var(--ticket-bg);
+    transform: rotate(var(--rot));
+    color: var(--color-accent);
+  }
+
+  .ticket--small {
+    padding: 8px;
+    border-radius: var(--radius-sm);
+  }
+
+  .ticket--large {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .ticket__inner {
+    border: 1.5px dashed var(--color-accent);
+    border-radius: 4px;
+    height: 100%;
+  }
+
+  .ticket--small .ticket__inner {
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .ticket--large .ticket__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 26px 26px;
+  }
+
+  .ticket__eyebrow {
+    font-family: var(--font-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ticket--small .ticket__eyebrow {
+    font-size: 11px;
+  }
+
+  .ticket--large .ticket__eyebrow {
+    font-size: 12px;
+  }
+
+  .ticket__notch {
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: var(--notch);
+  }
+
+  .ticket__notch--left {
+    left: -10px;
+  }
+
+  .ticket__notch--right {
+    right: -10px;
+  }
+</style>

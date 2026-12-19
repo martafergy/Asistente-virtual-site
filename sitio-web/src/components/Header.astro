@@ -1,0 +1,92 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '#services', label: 'Servicios' },
+  { href: '#system', label: 'Cómo organizo' },
+  { href: '#ai', label: 'IA y automatización' },
+  { href: '#about', label: 'Sobre mí' },
+];
+---
+
+<header class="header">
+  <nav class="container nav" aria-label="Principal">
+    <a href="#top" class="brand">
+      <span class="brand__name">{site.name}</span>
+      <span class="brand__role">{site.role}</span>
+    </a>
+    <div class="nav__links">
+      {links.map((link) => <a class="nav__link" href={link.href}>{link.label}</a>)}
+      <a href="#contact" class="btn btn--solid nav__cta">Reserva una llamada</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .header {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 8px;
+    text-decoration: none;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .brand__role {
+    font-family: var(--font-label);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 28px;
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav__link {
+    padding-block: 12px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .nav__cta {
+    min-height: 44px;
+    padding: 0 20px;
+    font-weight: 400;
+  }
+
+  /* On phones the page is one short scroll: keep just the name and the button */
+  @media (max-width: 640px) {
+    .nav__link {
+      display: none;
+    }
+  }
+</style>

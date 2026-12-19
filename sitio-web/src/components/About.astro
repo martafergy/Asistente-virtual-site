@@ -1,0 +1,315 @@
+---
+// "Del set de rodaje a tu correo": your script supervisor background.
+import Polaroid from './Polaroid.astro';
+import { site } from '../data/site';
+
+const rows = [
+  { set: 'Registraba cada toma y cada cambio', business: 'Cada tarea y cada decisión, registradas' },
+  { set: 'Detectaba el detalle que a todos se les escapaba', business: 'Errores detectados antes de que lleguen al cliente' },
+  { set: 'Mantenía a todo el equipo en sintonía', business: 'Tu equipo y tus herramientas, sincronizados' },
+  { set: 'Escribía notas que cualquiera podía retomar y usar', business: 'Sistemas que tu equipo puede seguir sin mí' },
+];
+---
+
+<section id="about" class="about">
+  <div class="container">
+    <p class="label about__label">Sobre mí</p>
+    <h2 class="about__title">
+      <span class="about__title-mono">Del set de rodaje</span>
+      <span class="about__title-hand">a tu correo</span>
+    </h2>
+
+    <div class="about__grid">
+      <article class="sheet">
+        <div class="sheet__clapper" aria-hidden="true"></div>
+        <div class="sheet__body">
+          <dl class="sheet__fields">
+            <div><dt>Producción:</dt><dd>Tu negocio</dd></div>
+            <div><dt>Puesto:</dt><dd>Script → Asistente virtual</dd></div>
+            <div><dt>Escena:</dt><dd>01</dd></div>
+            <div><dt>Toma:</dt><dd>1</dd></div>
+          </dl>
+          <p>
+            Antes de ser asistente virtual, trabajé como script en rodajes de cine. Mi trabajo consistía en llevar el
+            control de todo (cada escena, cada toma, cada detalle) para que nada cambiara por accidente y nada se
+            perdiera entre un día de rodaje y otro.
+          </p>
+          <p class="sheet__now">Ahora aplico esa misma mirada a tu negocio.</p>
+
+          <div class="table-wrap">
+            <table class="log">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 50%">En el rodaje</th>
+                  <th scope="col" style="width: 50%">En tu negocio</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  rows.map((r) => (
+                    <tr>
+                      <td data-label="En el rodaje">{r.set}</td>
+                      <td class="log__business" data-label="En tu negocio">{r.business}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <div class="about__side">
+        <Polaroid
+          src={site.setPhoto}
+          alt="En un rodaje"
+          label="Foto de rodaje"
+          caption="en el set, guion en mano"
+          ratio="1 / 1"
+          width={290}
+          rotate={3}
+          tone="stone"
+          tape
+          heavyShadow
+        />
+        <div class="credits">
+          <p class="credits__label">Producciones destacadas</p>
+          <ul class="credits__list">
+            {site.productions.map((p) => <li>{p}</li>)}
+          </ul>
+          <p class="credits__note">no se me escapa ni un detalle</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-dark);
+    color: var(--color-on-dark);
+    padding-block: var(--section-y);
+  }
+
+  .about__label {
+    margin-bottom: 18px;
+    color: var(--color-on-dark-muted);
+  }
+
+  .about__title {
+    display: flex;
+    flex-direction: column;
+    font-weight: 400;
+  }
+
+  .about__title-mono {
+    font-family: var(--font-label);
+    font-size: clamp(38px, 5.4vw, 74px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .about__title-hand {
+    padding-left: 6%;
+    font-family: var(--font-note);
+    font-weight: 500;
+    font-size: clamp(56px, 7.4vw, 104px);
+    line-height: 0.95;
+    color: var(--color-highlight);
+  }
+
+  .about__grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 56px;
+    margin-top: 56px;
+  }
+
+  /* ---- Continuity sheet ---- */
+  .sheet {
+    flex: 1 1 560px;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-text-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .sheet__clapper {
+    height: 28px;
+    background: repeating-linear-gradient(-45deg, var(--color-dark) 0 22px, var(--color-bg) 22px 44px);
+  }
+
+  .sheet__body {
+    padding: 28px clamp(20px, 3vw, 36px) 32px;
+    font-family: var(--font-label);
+    font-size: var(--text-small);
+    line-height: 1.75;
+  }
+
+  .sheet__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 0 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-line-strong);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sheet__fields div {
+    display: flex;
+    gap: 6px;
+  }
+
+  .sheet__fields dt {
+    color: var(--color-muted);
+  }
+
+  .sheet__fields dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .sheet__now {
+    margin-top: 14px;
+  }
+
+  .table-wrap {
+    margin-top: 26px;
+    overflow-x: auto;
+  }
+
+  .log {
+    width: 100%;
+    min-width: 460px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-xs);
+    line-height: 1.55;
+  }
+
+  .log th,
+  .log td {
+    padding: 16px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .log thead th {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    border-bottom: 1.5px solid var(--color-text-strong);
+  }
+
+  .log tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .log__business {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  /* ---- Photo and credits ---- */
+  .about__side {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .credits {
+    align-self: stretch;
+  }
+
+  .credits__label {
+    font-family: var(--font-label);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-on-dark-muted);
+  }
+
+  .credits__list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .credits__note {
+    margin-top: 22px;
+    font-family: var(--font-note);
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--color-highlight);
+    transform: rotate(-3deg);
+  }
+
+  /* On phones, each row of the log becomes a small card */
+  @media (max-width: 640px) {
+    .table-wrap {
+      overflow: visible;
+    }
+
+    .log {
+      min-width: 0;
+    }
+
+    .log thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .log,
+    .log tbody,
+    .log tr,
+    .log td {
+      display: block;
+      width: 100% !important;
+    }
+
+    .log tr {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .log tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .log td {
+      padding: 4px 0;
+      border-bottom: 0;
+    }
+
+    .log td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+  }
+</style>

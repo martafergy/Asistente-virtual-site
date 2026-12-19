@@ -1,0 +1,90 @@
+---
+// "Cómo funciona": three steps on tickets.
+import Ticket from './Ticket.astro';
+
+const steps = [
+  {
+    title: 'Llamada inicial',
+    text: 'Una charla tranquila sobre tu negocio y sobre lo que se come tu semana.',
+    bg: 'var(--color-highlight)',
+    rotate: -1.5,
+  },
+  {
+    title: 'Análisis y puesta en marcha',
+    text: 'Hago un mapa de tus tareas y tu información, y monto los sistemas y automatizaciones que encajan contigo.',
+    bg: 'var(--color-lilac)',
+    rotate: 1,
+  },
+  {
+    title: 'Apoyo continuo',
+    text: 'Me ocupo del día a día y te envío un resumen semanal, para que siempre sepas cómo va todo.',
+    bg: 'var(--color-butter)',
+    rotate: -1,
+  },
+];
+---
+
+<section id="how" class="process">
+  <div class="container">
+    <div class="process__head">
+      <p class="label">Cómo funciona</p>
+      <h2 class="title">Tres pasos hacia una semana más ligera.</h2>
+    </div>
+
+    <ol class="process__steps">
+      {
+        steps.map((s, i) => (
+          <li class="process__step">
+            <Ticket eyebrow={`Paso ${String(i + 1).padStart(2, '0')} · Entrada`} bg={s.bg} rotate={s.rotate} size="large">
+              <h3 class="process__title">{s.title}</h3>
+              <p class="process__text">{s.text}</p>
+            </Ticket>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    padding: var(--section-y) 0 104px;
+  }
+
+  .process__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .process__steps {
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .process__step {
+    flex: 1 1 280px;
+    max-width: 380px;
+  }
+
+  .process__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-h3);
+    line-height: 1.05;
+    color: var(--color-accent);
+  }
+
+  .process__text {
+    font-size: var(--text-small);
+    line-height: 1.55;
+    color: var(--color-text-strong);
+  }
+</style>

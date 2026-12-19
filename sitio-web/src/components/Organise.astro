@@ -1,0 +1,239 @@
+---
+// "Un lugar para cada cosa": your organising speciality, on a binder page.
+const rows = [
+  { tab: 'Tareas', color: 'lilac', now: 'Pósits, tres apps y tu memoria', after: 'Un único tablero, con responsables y fechas' },
+  { tab: 'Archivos y docs', color: 'yellow', now: 'final_v3_DEFINITIVO.pdf, perdido en Descargas', after: 'Una unidad compartida con un sistema de nombres' },
+  { tab: 'Clientes y contactos', color: 'green', now: 'Repartidos entre tu correo y tus mensajes directos', after: 'Un CRM sencillo y siempre al día' },
+  { tab: 'Ideas y notas', color: 'pink', now: 'Notas de voz que no vuelves a encontrar', after: 'Un espacio de notas donde todo se encuentra' },
+  { tab: 'Plazos', color: 'blue', now: 'Recordados a las once de la noche', after: 'Un calendario que te avisa antes' },
+];
+
+const rings = Array.from({ length: 3 });
+---
+
+<section id="system" class="organise">
+  <div class="container">
+    <div class="binder">
+      <div class="binder__rings" aria-hidden="true">
+        {
+          rings.map(() => (
+            <svg width="36" height="92" viewBox="0 0 36 92">
+              <circle cx="18" cy="80" r="8" fill="#2A1F21" />
+              <rect x="7" y="3" width="22" height="80" rx="11" fill="none" stroke="#A9ADB3" stroke-width="6" />
+              <rect x="7" y="3" width="22" height="80" rx="11" fill="none" stroke="#EEF0F2" stroke-width="1.5" />
+            </svg>
+          ))
+        }
+      </div>
+
+      <div class="binder__head">
+        <div class="binder__heading">
+          <p class="label">Mi especialidad: organizar la información</p>
+          <h2 class="title">Un lugar para cada cosa.</h2>
+        </div>
+        <p class="binder__intro">
+          Todo negocio funciona con información: tareas, archivos, clientes, ideas y plazos. Casi siempre está
+          repartida en cinco sitios a la vez. Sé darle a cada tipo de información su sitio, para que sea fácil de
+          encontrar, sencilla de mantener al día y útil de verdad en tu día a día.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 26%">Información</th>
+              <th scope="col" style="width: 35%">Dónde está ahora</th>
+              <th scope="col" style="width: 39%">Dónde estará conmigo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <span class="tab" style={`--tab: var(--folder-${r.color}-front);`}>{r.tab}</span>
+                  </th>
+                  <td class="compare__now" data-label="Dónde está ahora">{r.now}</td>
+                  <td class="compare__after" data-label="Dónde estará conmigo">{r.after}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="binder__note note">…y cada cosa en su lugar.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .organise {
+    background: var(--color-bg-alt);
+    padding: 160px 0 var(--section-y);
+  }
+
+  .binder {
+    position: relative;
+    background: var(--color-surface);
+    border-radius: 10px;
+    padding: 88px clamp(20px, 5vw, 72px) 56px;
+    box-shadow: 0 24px 60px rgba(74, 16, 25, 0.1);
+  }
+
+  .binder__rings {
+    position: absolute;
+    top: -48px;
+    left: 12%;
+    right: 12%;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .binder__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px 56px;
+  }
+
+  .binder__heading {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .binder__intro {
+    flex: 1 1 400px;
+    min-width: 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .table-wrap {
+    margin-top: 44px;
+    overflow-x: auto;
+  }
+
+  .compare {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .compare th,
+  .compare td {
+    padding: 16px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .compare thead th {
+    font-family: var(--font-label);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    border-bottom: 1.5px solid var(--color-text);
+  }
+
+  .compare tbody tr:last-child th,
+  .compare tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .compare tbody th {
+    font-weight: 400;
+  }
+
+  .tab {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 8px 8px 8px 2px;
+    background: var(--tab);
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-strong);
+  }
+
+  .compare__now {
+    color: var(--color-muted);
+  }
+
+  .compare__after {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .binder__note {
+    margin-top: 28px;
+    text-align: right;
+    font-size: 32px;
+    line-height: 1.1;
+    transform: rotate(-2deg);
+  }
+
+  /* On phones, each row becomes a small card instead of a wide table */
+  @media (max-width: 640px) {
+    .table-wrap {
+      overflow: visible;
+    }
+
+    .compare {
+      min-width: 0;
+    }
+
+    .compare thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .compare,
+    .compare tbody,
+    .compare tr,
+    .compare th,
+    .compare td {
+      display: block;
+      width: 100% !important;
+    }
+
+    .compare tr {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .compare tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .compare tbody th,
+    .compare td {
+      padding: 4px 0;
+      border-bottom: 0;
+    }
+
+    .compare td::before {
+      content: attr(data-label);
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The Worker's name. It must be exactly the same as the name you give
+  // the project in the Cloudflare dashboard.
+  "name": "sitio-web",
+  // The date your site was set up on Cloudflare (keeps behaviour stable).
+  "compatibility_date": "2026-12-19",
+  // After `npm run build`, the finished pages are in ./dist:
+  // Wrangler uploads that folder to Cloudflare.
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -1,0 +1,221 @@
+---
+// "¿Qué hay en la carpeta?": services shown as coloured folders.
+// `color` matches the folder tokens in src/styles/tokens.css.
+const services = [
+  { name: 'Correo_y_Admin', color: 'lilac', text: 'Gestión del correo y respuestas listas para tu visto bueno, para que nada se quede sin leer.' },
+  { name: 'Agenda_y_Citas', color: 'yellow', text: 'Reuniones, recordatorios y reservas que nunca se pisan.' },
+  { name: 'Sistemas_y_Archivos', color: 'green', text: 'Unidades compartidas, documentos y bases de datos ordenados que tu equipo sí va a usar.' },
+  { name: 'IA_y_Automatización', color: 'pink', text: 'Tareas repetitivas en manos de la IA y de automatizaciones, revisadas por una persona: yo.', pointer: true },
+  { name: 'Gestión_de_Clientes', color: 'orange', text: 'Altas, facturas y seguimientos que mantienen contentos a tus clientes.' },
+  { name: 'Proyectos_y_Plazos', color: 'blue', text: 'Cada tarea controlada y cada plazo visto con antelación.' },
+];
+---
+
+<section id="services" class="services">
+  <div class="container">
+    <div class="services__head">
+      <div class="services__heading">
+        <p class="label">Servicios</p>
+        <h2 class="title">¿Qué hay en la carpeta?</h2>
+      </div>
+      <p class="services__intro">Seis cosas que puedo quitarte de encima. Elige una, o pásamelas todas.</p>
+    </div>
+
+    <div class="window">
+      <div class="window__bar" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="window__title">
+        <div>
+          <p class="window__name">servicios.file</p>
+          <p class="window__meta">actualizado_cada_semana</p>
+        </div>
+        <div class="window__icons" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"></path></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"></path></svg>
+        </div>
+      </div>
+
+      <ul class="folders">
+        {
+          services.map((s) => (
+            <li class="folder-item">
+              <div
+                class="folder"
+                aria-hidden="true"
+                style={`--back: var(--folder-${s.color}); --front: var(--folder-${s.color}-front);`}
+              >
+                <span class="folder__tab" />
+                <span class="folder__back" />
+                <span class="folder__front" />
+                {s.pointer && (
+                  <svg class="folder__pointer" width="30" height="36" viewBox="0 0 24 28">
+                    <path d="M3 2l16 13-7 1 4 8-3 1.5-4-8-5 5z" fill="#2A1F21" stroke="#FFFDF9" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </div>
+              <h3 class="folder-item__name">{s.name}</h3>
+              <p class="folder-item__text">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-block: var(--section-y);
+  }
+
+  .services__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 48px;
+  }
+
+  .services__heading {
+    flex: 1 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .services__intro {
+    flex: 1 1 300px;
+    min-width: 0;
+    max-width: 420px;
+    font-size: 18px;
+  }
+
+  .window {
+    margin-top: 48px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-line);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(74, 16, 25, 0.08);
+  }
+
+  .window__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    background: var(--color-highlight);
+  }
+
+  .window__bar span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .window__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .window__name {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--color-text-strong);
+  }
+
+  .window__meta {
+    font-style: italic;
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  .window__icons {
+    display: flex;
+    gap: 16px;
+    color: var(--color-muted);
+  }
+
+  .folders {
+    list-style: none;
+    margin: 0;
+    padding: 52px clamp(20px, 4vw, 56px) 60px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 52px 32px;
+  }
+
+  .folder-item {
+    flex: 1 1 240px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .folder {
+    position: relative;
+    width: 132px;
+    height: 104px;
+  }
+
+  .folder__tab,
+  .folder__back,
+  .folder__front {
+    position: absolute;
+    left: 0;
+  }
+
+  .folder__tab {
+    top: 0;
+    width: 56px;
+    height: 24px;
+    border-radius: 10px 10px 0 0;
+    background: var(--back);
+  }
+
+  .folder__back {
+    top: 14px;
+    width: 132px;
+    height: 90px;
+    border-radius: 4px 12px 12px 12px;
+    background: var(--back);
+  }
+
+  .folder__front {
+    top: 30px;
+    width: 132px;
+    height: 74px;
+    border-radius: 12px;
+    background: var(--front);
+  }
+
+  .folder__pointer {
+    position: absolute;
+    right: -22px;
+    bottom: -14px;
+  }
+
+  .folder-item__name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-strong);
+  }
+
+  .folder-item__text {
+    max-width: 270px;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+</style>
