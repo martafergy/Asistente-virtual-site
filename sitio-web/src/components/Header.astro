@@ -12,8 +12,11 @@ const links = [
 <header class="header">
   <nav class="container nav" aria-label="Principal">
     <a href="#top" class="brand">
-      <span class="brand__name">{site.name}</span>
-      <span class="brand__role">{site.role}</span>
+      {site.logo && <img class="brand__logo" src={site.logo} alt="" width="56" height="56" />}
+      <span class="brand__text">
+        <span class="brand__name">{site.name}</span>
+        <span class="brand__role">{site.role}</span>
+      </span>
     </a>
     <div class="nav__links">
       {links.map((link) => <a class="nav__link" href={link.href}>{link.label}</a>)}
@@ -39,10 +42,22 @@ const links = [
 
   .brand {
     display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .brand__logo {
+    flex: none;
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand__text {
+    display: flex;
     align-items: baseline;
     gap: 12px;
-    padding-block: 8px;
-    text-decoration: none;
   }
 
   .brand__name {

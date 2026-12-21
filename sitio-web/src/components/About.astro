@@ -62,10 +62,10 @@ const rows = [
       <div class="about__side">
         <Polaroid
           src={site.setPhoto}
-          alt="En un rodaje"
+          alt={site.setPhotoAlt}
           label="Foto de rodaje"
           caption="en el set, guion en mano"
-          ratio="1 / 1"
+          ratio="3 / 2"
           width={290}
           rotate={3}
           tone="stone"
@@ -75,8 +75,9 @@ const rows = [
         <div class="credits">
           <p class="credits__label">Producciones destacadas</p>
           <ul class="credits__list">
-            {site.productions.map((p) => <li>{p}</li>)}
+            {site.productions.map((p) => <li><em>{p.title}</em>{p.where && ` para ${p.where}`}</li>)}
           </ul>
+          {site.imdbUrl && <a class="credits__link" href={site.imdbUrl}>Ver mi perfil en IMDb ↗</a>}
           <p class="credits__note">no se me escapa ni un detalle</p>
         </div>
       </div>
@@ -250,6 +251,18 @@ const rows = [
     font-family: var(--font-display);
     font-size: 26px;
     line-height: 1.25;
+  }
+
+  .credits__link {
+    display: inline-block;
+    margin-top: 4px;
+    padding-block: 12px;
+    font-family: var(--font-label);
+    font-size: var(--text-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-highlight);
+    text-underline-offset: 4px;
   }
 
   .credits__note {
