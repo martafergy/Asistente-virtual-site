@@ -75,7 +75,7 @@ const rows = [
         <div class="credits">
           <p class="credits__label">Producciones destacadas</p>
           <ul class="credits__list">
-            {site.productions.map((p) => <li><em>{p.title}</em>{p.where && ` para ${p.where}`}</li>)}
+            {site.productions.map((p) => <li><cite>{p}</cite></li>)}
           </ul>
           {site.imdbUrl && <a class="credits__link" href={site.imdbUrl}>Ver mi perfil en IMDb ↗</a>}
           <p class="credits__note">no se me escapa ni un detalle</p>

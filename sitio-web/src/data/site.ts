@@ -39,13 +39,8 @@ export const site = {
   setPhoto: '/rodaje.jpg',
   setPhotoAlt: 'Marta en un rodaje, con una tablet en la mano',
 
-  /** "Producciones destacadas" in the About section.
-   *  `where` is the channel or platform; leave it empty to show only the title. */
-  productions: [
-    { title: 'Machos Alfa', where: 'Netflix' },
-    { title: 'La promesa', where: 'TVE' },
-    { title: 'La que se avecina', where: '' },
-  ],
+  /** "Producciones destacadas" in the About section (titles are shown in italics). */
+  productions: ['Machos Alfa', 'La promesa', 'La que se avecina'],
 
   /** Adobe Fonts: paste the address from your web project's embed code,
    *  e.g. 'https://use.typekit.net/abc1234.css', then use the font's
