@@ -32,7 +32,7 @@ const today = ['correo al día', 'facturas listas', 'citas agendadas', 'tú: lib
       <div class="hero__photo">
         <Polaroid
           src={site.photo}
-          alt={`Foto de ${site.name}`}
+          alt={site.photoAlt}
           label="Tu foto"
           caption={`¡hola, soy ${site.name}!`}
           rotate={-3}
@@ -86,7 +86,8 @@ const today = ['correo al día', 'facturas listas', 'citas agendadas', 'tú: lib
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 56px;
+    /* rows / columns: when the photo drops below the text, the first value leaves room for the binder clip */
+    gap: 96px 56px;
     padding-top: 88px;
     padding-bottom: 104px;
   }
@@ -225,7 +226,7 @@ const today = ['correo al día', 'facturas listas', 'citas agendadas', 'tú: lib
 
   @media (max-width: 640px) {
     .hero__inner {
-      gap: 32px;
+      gap: 72px;
       padding-top: 56px;
       padding-bottom: 72px;
     }

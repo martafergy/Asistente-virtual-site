@@ -1,4 +1,4 @@
-# [Tu nombre] · Asistente virtual
+# Marta · Asistente virtual
 
 My website, built with [Astro](https://astro.build) and hosted on Cloudflare (Workers).
 Cloudflare is connected to this GitHub repository: every change saved on the `main`
@@ -9,7 +9,7 @@ in a minute or two. The publishing settings live in `wrangler.jsonc`.
 
 | What | File |
 | --- | --- |
-| Name, email, booking link, photos, productions, Adobe Fonts link | `src/data/site.ts` |
+| Name, logo, email, booking link, Instagram, LinkedIn, IMDb, photos, productions, Adobe Fonts link | `src/data/site.ts` |
 | Colours, fonts, sizes, spacing (the token system) | `src/styles/tokens.css` |
 | The words in each section | `src/components/` (one file per section) |
 | The order of the sections | `src/pages/index.astro` |
@@ -40,6 +40,7 @@ then **Commit changes**. Cloudflare rebuilds the site by itself.
 
 1. Upload the photo into the `public` folder (e.g. `tu-foto.jpg`).
 2. In `src/data/site.ts`, set `photo: '/tu-foto.jpg'` (or `setPhoto` for the film-set photo).
+3. Describe the photo in `photoAlt` (or `setPhotoAlt`) for people who can't see it.
 
 ## Using an Adobe font
 
@@ -54,6 +55,8 @@ then **Commit changes**. Cloudflare rebuilds the site by itself.
 - The project in the Cloudflare dashboard must be called **sitio-web**, the same as
   `name` in `wrangler.jsonc`. If you rename one, rename the other.
 - Build command: `npm run build` · Deploy command: `npx wrangler deploy`
+- Root directory: `sitio-web` (the site lives in this folder of the repository;
+  without it, Cloudflare cannot find `package.json` and the build fails).
 
 ## Working on your computer (optional)
 

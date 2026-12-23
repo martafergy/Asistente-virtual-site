@@ -10,7 +10,9 @@ import { site } from '../data/site';
     </p>
     <nav class="footer__links" aria-label="Pie de página">
       <a href={`mailto:${site.email}`}>Email</a>
+      {site.instagramUrl && <a href={site.instagramUrl}>Instagram</a>}
       {site.linkedinUrl && <a href={site.linkedinUrl}>LinkedIn</a>}
+      {site.imdbUrl && <a href={site.imdbUrl}>IMDb</a>}
       <a href="#top">Volver arriba ↑</a>
     </nav>
   </div>

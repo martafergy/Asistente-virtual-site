@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>Marta</title>
+  <circle cx="500" cy="500" r="488" fill="#FFE8D9" stroke="#AF1011" stroke-width="24"/>
+  <path d="M266 287 500 521 734 287M266 545V713H420M580 713H734V545" fill="none" stroke="#AF1011" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

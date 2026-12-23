@@ -5,5 +5,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   // Your custom domain (used for links in search results and sharing).
   // Replace with your real domain, e.g. 'https://www.tudominio.com'
-  site: 'https://tudominio.com',
+  site: 'https://martafergy.com',
 });
